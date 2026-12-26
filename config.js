@@ -2,7 +2,7 @@
 // Токена бота тут немає й бути не повинно: він живе тільки в @BotFather.
 
 // Ім'я бота без @ — наприклад, kozaky_bot
-export const BOT_USERNAME = '@Cossacks_and_robbers_ua_Bot';
+export const BOT_USERNAME = 'Cossacks_and_robbers_ua_Bot';
 
 // Коротке ім'я Mini App (short name) з @BotFather, команда /newapp, — наприклад, game
 export const MINI_APP_SHORT_NAME = 'Cosacks and Robbers';
