@@ -1,0 +1,7 @@
+{
+  "name": "kozaky-rozbiinyky",
+  "private": true,
+  "type": "module",
+  "scripts": { "deploy": "node setup.mjs" },
+  "devDependencies": { "@tgcloud/cli": "0.3.0" }
+}
