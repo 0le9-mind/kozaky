@@ -535,7 +535,7 @@ const SHEETS = {
   },
 
   top: ({ sheet: { rows } }) => [t('top.title'), !rows ? center('candle', t('app.loading')) : rows.length ? html`<ol class="top">${rows.map((row, i) => html`
-    <li class="${row.me && 'own'}"><i>${i + 1}</i>${avatar({ name: row.n })}<span class="name">${row.n}</span>${money(row.d)}</li>`)}</ol>` : html`<p class="dim">${t('top.empty')}</p>`],
+    <li class="${row.me && 'own'}"${row.u && new Markup(' role="button" data-do="person"')} data-arg="${row.u ?? ''}"><i>${i + 1}</i>${avatar({ name: row.n, photo: row.p })}<span class="name">${row.n}${row.u && html`<small>@${row.u}</small>`}</span>${money(row.d)}</li>`)}</ol>` : html`<p class="dim">${t('top.empty')}</p>`],
 
   history: (s) => [t('history.title'), history(s)],
   rules: () => [t('home.rules'), rules()],

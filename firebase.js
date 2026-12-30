@@ -117,13 +117,17 @@ export class Link {
   }
 
   /** Записати себе в рейтинг, якщо сума або ім'я змінилися. */
-  publish(name) {
-    const line = JSON.stringify([name, this.#wallet?.d]);
+  publish(name, photo, username) {
+    const line = JSON.stringify([name, this.#wallet?.d, photo, username]);
     if (!name || !this.#wallet?.g || line === this.#published) return;
     this.#published = line;
-    this.#base.send({ [`top/${this.#base.uid}`]: { n: name, d: this.#wallet.d } });
+    const short = { n: name, d: this.#wallet.d };
+    const full = { ...short, ...(photo && { p: photo }), ...(username && { u: username }) };
+    const path = `top/${this.#base.uid}`;
+    // Якщо в базі ще старі правила, записуємо хоча б ім'я та дукати.
+    this.#base.send({ [path]: full }).then((ok) => ok || this.#base.send({ [path]: short }));
   }
-  async top() { return (await this.#base.richest(20)).map(({ uid, n, d }) => ({ n, d, me: uid === this.#base.uid })); }
+  async top() { return (await this.#base.richest(20)).map(({ uid, n, d, p, u }) => ({ n, d, p, u, me: uid === this.#base.uid })); }
 
   // Пишемо готові числа, а не «додай»: якщо зв'язок обірветься й запис піде вдруге, зайвого не купимо.
   buy(item) {

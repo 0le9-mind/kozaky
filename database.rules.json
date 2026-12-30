@@ -445,6 +445,12 @@
     "d": {
      ".validate": "newData.val() === (newData.parent().parent().parent().child('users/'+$uid+'/d').isNumber() ? newData.parent().parent().parent().child('users/'+$uid+'/d').val() : 0)"
     },
+    "p": {
+     ".validate": "newData.isString() && newData.val().beginsWith('https://t.me/') && newData.val().length <= 300"
+    },
+    "u": {
+     ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9_]{4,32}$/)"
+    },
     "$other": {
      ".validate": false
     }

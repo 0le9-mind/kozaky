@@ -244,6 +244,11 @@ const actions = {
     if (name === 'top') (practice ?? link).top().then((rows) => { if (state.sheet?.name === 'top') openSheet('top', { rows }); }, (error) => { console.error(error); state.sheet = null; toast(`${t('app.failed')} [${String(error?.message ?? error).slice(0, 120)}]`); });
   },
   shut() { state.sheet = null; show(); },
+  person(username) {
+    if (!/^\w{4,32}$/.test(username)) return;
+    const address = `https://t.me/${username}`;
+    if (user) tg.openTelegramLink(address); else window.open(address, '_blank', 'noopener');
+  },
   back() {
     const { room, sheet } = state;
     if (sheet && sheet.name !== 'menu') return actions.shut();
@@ -412,7 +417,7 @@ async function connect() {
     const server = await import(config.SERVERLESS ? './serverless.js' : './firebase.js');
     link = await server.connect(config, vault);
     link.onOnline((online) => { state.online = online; show(); });
-    link.onWallet((wallet) => { if (!practice) state.wallet = wallet; link.publish(state.me.name); show(); });
+    link.onWallet((wallet) => { if (!practice) state.wallet = wallet; link.publish(state.me.name, state.me.photo, user?.username); show(); });
     state.status = 'ready';
     arrive().catch((error) => { console.error(error); toast(t('app.failed')); });
   } catch (error) {

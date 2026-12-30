@@ -333,3 +333,7 @@ em { font-style: normal; color: var(--gold); }
 @media (max-width: 350px) { .grid { gap: 7px; } .tile { gap: 8px 7px; padding: 8px; } .tile > .avatar { width: 30px; height: 30px; } .tiles { grid-template-columns: 1fr 1fr; } .protocol li { gap: 6px; padding-inline: 8px; font-size: 14px; } }
 @media (max-height: 600px) { .hero { padding-top: 16vh; } }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .01s !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: .01s !important; } }
+
+.top .name { flex: 1; min-width: 0; }
+.top .name small { display: block; font-size: 12px; opacity: .65; }
+.top li[data-do] { cursor: pointer; }
