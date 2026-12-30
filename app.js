@@ -241,7 +241,7 @@ function tune(change) {
 const actions = {
   open(name) {
     openSheet(name);
-    if (name === 'top') (practice ?? link).top().then((rows) => { if (state.sheet?.name === 'top') openSheet('top', { rows }); }, () => { state.sheet = null; toast(t('app.failed')); });
+    if (name === 'top') (practice ?? link).top().then((rows) => { if (state.sheet?.name === 'top') openSheet('top', { rows }); }, (error) => { console.error(error); state.sheet = null; toast(`${t('app.failed')} [${String(error?.message ?? error).slice(0, 120)}]`); });
   },
   shut() { state.sheet = null; show(); },
   back() {

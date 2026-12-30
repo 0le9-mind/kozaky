@@ -93,9 +93,10 @@ function openBase(sdk, app, user, url) {
     },
     online: (show) => sdk.onValue(at('.info/connected'), (snap) => show(snap.val() === true)),
     richest: async (count) => {
+      // Читаємо весь рейтинг і сортуємо тут: так не потрібен індекс у правилах бази.
       const found = [];
-      (await inTime(sdk.get(sdk.query(at('top'), sdk.orderByChild('d'), sdk.limitToLast(count))))).forEach((row) => { found.unshift({ uid: row.key, ...row.val() }); });
-      return found;
+      (await inTime(sdk.get(at('top')))).forEach((row) => { found.push({ uid: row.key, ...row.val() }); });
+      return found.sort((a, b) => b.d - a.d).slice(0, count);
     },
   };
 }
